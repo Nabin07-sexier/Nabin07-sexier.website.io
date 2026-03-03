@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nabin Store</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#0f172a;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* Navbar */
+header{
+    background:rgba(15,23,42,0.9);
+    padding:15px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    z-index:1000;
+    backdrop-filter:blur(10px);
+}
+
+header h1{
+    color:#38bdf8;
+    text-shadow:0 0 10px #38bdf8;
+}
+
+nav a{
+    color:white;
+    margin-left:20px;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#38bdf8;
+}
+
+/* Hero Section */
+.hero{
+    height:90vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    background:linear-gradient(135deg,#0f172a,#1e293b);
+}
+
+.hero h2{
+    font-size:3rem;
+    margin-bottom:20px;
+    animation:fadeIn 2s ease-in-out;
+}
+
+.hero button{
+    padding:12px 30px;
+    border:none;
+    background:#38bdf8;
+    color:black;
+    font-weight:600;
+    border-radius:30px;
+    cursor:pointer;
+    transition:0.3s;
+    box-shadow:0 0 15px #38bdf8;
+}
+
+.hero button:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 30px #38bdf8;
+}
+
+/* Products */
+.products{
+    padding:60px 8%;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+}
+
+.card{
+    background:#1e293b;
+    border-radius:15px;
+    padding:20px;
+    text-align:center;
+    position:relative;
+    transition:0.4s;
+    box-shadow:0 0 10px #000;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 25px #38bdf8;
+}
+
+.card img{
+    width:100%;
+    border-radius:10px;
+}
+
+.discount{
+    position:absolute;
+    top:15px;
+    left:15px;
+    background:red;
+    padding:5px 10px;
+    border-radius:20px;
+    font-size:12px;
+}
+
+.price{
+    margin:10px 0;
+}
+
+.old-price{
+    text-decoration:line-through;
+    color:gray;
+    font-size:14px;
+}
+
+.new-price{
+    font-size:20px;
+    font-weight:700;
+    color:#38bdf8;
+}
+
+.rating{
+    color:gold;
+    margin-bottom:10px;
+}
+
+.card button{
+    padding:10px 20px;
+    border:none;
+    border-radius:25px;
+    background:#38bdf8;
+    color:black;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.card button:hover{
+    box-shadow:0 0 20px #38bdf8;
+    transform:scale(1.05);
+}
+
+/* Footer */
+footer{
+    text-align:center;
+    padding:20px;
+    background:#0f172a;
+    margin-top:40px;
+    border-top:1px solid #1e293b;
+}
+
+@keyframes fadeIn{
+    from{opacity:0;transform:translateY(30px);}
+    to{opacity:1;transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Nabin Store</h1>
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">Shop</a>
+        <a href="#">Contact</a>
+        <a href="#">Cart 🛒</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h2>Welcome to Nabin Professional eCommerce</h2>
+    <button onclick="scrollToProducts()">Shop Now</button>
+</section>
+
+<section class="products" id="products">
+
+    <div class="card">
+        <div class="discount">-30%</div>
+        <img src="https://via.placeholder.com/300x200" alt="Product">
+        <h3>Wireless Headphones</h3>
+        <div class="rating">★★★★★</div>
+        <div class="price">
+            <div class="old-price">$100</div>
+            <div class="new-price">$70</div>
+        </div>
+        <button onclick="addToCart('Wireless Headphones')">Add to Cart</button>
+    </div>
+
+    <div class="card">
+        <div class="discount">-20%</div>
+        <img src="https://via.placeholder.com/300x200" alt="Product">
+        <h3>Smart Watch</h3>
+        <div class="rating">★★★★☆</div>
+        <div class="price">
+            <div class="old-price">$150</div>
+            <div class="new-price">$120</div>
+        </div>
+        <button onclick="addToCart('Smart Watch')">Add to Cart</button>
+    </div>
+
+    <div class="card">
+        <div class="discount">-40%</div>
+        <img src="https://via.placeholder.com/300x200" alt="Product">
+        <h3>Gaming Mouse</h3>
+        <div class="rating">★★★★★</div>
+        <div class="price">
+            <div class="old-price">$50</div>
+            <div class="new-price">$30</div>
+        </div>
+        <button onclick="addToCart('Gaming Mouse')">Add to Cart</button>
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2026 Nabin Store | Made by Nabin</p>
+</footer>
+
+<script>
+function scrollToProducts(){
+    document.getElementById("products").scrollIntoView({behavior:"smooth"});
+}
+
+function addToCart(product){
+    alert(product + " added to cart successfully!");
+}
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nabin Store - Professional</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:#0f172a;color:white}
+
+/* NAVBAR */
+header{
+    background:#0f172a;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 8%;
+    position:sticky;
+    top:0;
+    z-index:1000;
+    box-shadow:0 0 15px #000;
+}
+.logo{font-size:22px;font-weight:700;color:#38bdf8;text-shadow:0 0 10px #38bdf8}
+nav button{
+    margin-left:10px;
+    padding:8px 15px;
+    border:none;
+    border-radius:20px;
+    cursor:pointer;
+    background:#1e293b;
+    color:white;
+    transition:0.3s;
+}
+nav button:hover{background:#38bdf8;color:black}
+
+/* SEARCH */
+.search-box{
+    margin:20px 8%;
+    display:flex;
+    gap:10px;
+}
+.search-box input{
+    flex:1;
+    padding:10px;
+    border-radius:25px;
+    border:none;
+}
+.search-box button{
+    padding:10px 20px;
+    border:none;
+    border-radius:25px;
+    background:#38bdf8;
+    cursor:pointer;
+}
+
+/* PRODUCTS */
+.products{
+    padding:20px 8%;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:#1e293b;
+    padding:20px;
+    border-radius:15px;
+    text-align:center;
+    position:relative;
+    transition:0.3s;
+}
+.card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 0 25px #38bdf8;
+}
+.card img{width:100%;border-radius:10px}
+.discount{
+    position:absolute;
+    top:10px;
+    left:10px;
+    background:red;
+    padding:5px 10px;
+    border-radius:20px;
+    font-size:12px;
+}
+.rating{color:gold}
+.price{margin:8px 0}
+.old{text-decoration:line-through;color:gray}
+.new{color:#38bdf8;font-size:18px;font-weight:bold}
+.card button{
+    padding:8px 15px;
+    border:none;
+    border-radius:20px;
+    background:#38bdf8;
+    cursor:pointer;
+    margin-top:5px;
+}
+.card button:hover{box-shadow:0 0 15px #38bdf8}
+
+/* CART */
+.cart{
+    position:fixed;
+    right:-400px;
+    top:0;
+    width:350px;
+    height:100%;
+    background:#1e293b;
+    padding:20px;
+    transition:0.4s;
+    overflow-y:auto;
+}
+.cart.active{right:0}
+.cart h2{text-align:center;margin-bottom:15px}
+.cart-item{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:10px;
+}
+.close-cart{
+    background:red;
+    padding:5px 10px;
+    border:none;
+    cursor:pointer;
+    border-radius:10px;
+}
+
+/* CAMERA */
+.camera-section{
+    padding:20px 8%;
+    text-align:center;
+}
+video{
+    width:300px;
+    border-radius:10px;
+}
+canvas{display:none}
+
+/* TOAST */
+.toast{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:#38bdf8;
+    padding:10px 20px;
+    border-radius:20px;
+    color:black;
+    display:none;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">Nabin Store</div>
+<nav>
+<button onclick="filterProducts('all')">All</button>
+<button onclick="filterProducts('electronics')">Electronics</button>
+<button onclick="toggleCart()">Cart 🛒 (<span id="cart-count">0</span>)</button>
+</nav>
+</header>
+
+<div class="search-box">
+<input type="text" id="search" placeholder="Search product...">
+<button onclick="searchProduct()">Search</button>
+</div>
+
+<section class="products" id="product-list">
+
+<div class="card" data-category="electronics">
+<div class="discount">-30%</div>
+<img src="https://via.placeholder.com/300x200">
+<h3>Camera Pro</h3>
+<div class="rating">★★★★★</div>
+<div class="price">
+<div class="old">$500</div>
+<div class="new">$350</div>
+</div>
+<button onclick="addToCart('Camera Pro',350)">Add to Cart</button>
+</div>
+
+<div class="card" data-category="electronics">
+<div class="discount">-20%</div>
+<img src="https://via.placeholder.com/300x200">
+<h3>Smartphone X</h3>
+<div class="rating">★★★★☆</div>
+<div class="price">
+<div class="old">$800</div>
+<div class="new">$640</div>
+</div>
+<button onclick="addToCart('Smartphone X',640)">Add to Cart</button>
+</div>
+
+</section>
+
+<!-- CAMERA SECTION -->
+<section class="camera-section">
+<h2>Scan Product with Camera 📷</h2>
+<video id="video" autoplay></video><br><br>
+<button onclick="startCamera()">Start Camera</button>
+<button onclick="capture()">Capture</button>
+<canvas id="canvas"></canvas>
+</section>
+
+<!-- CART -->
+<div class="cart" id="cart">
+<h2>Your Cart</h2>
+<div id="cart-items"></div>
+<h3>Total: $<span id="total">0</span></h3>
+<button class="close-cart" onclick="toggleCart()">Close</button>
+</div>
+
+<div class="toast" id="toast">Added to Cart!</div>
+
+<script>
+let cart=[];
+let total=0;
+
+function addToCart(name,price){
+    cart.push({name,price});
+    total+=price;
+    updateCart();
+    showToast();
+}
+
+function updateCart(){
+    document.getElementById("cart-count").innerText=cart.length;
+    document.getElementById("total").innerText=total;
+    let items="";
+    cart.forEach((item,index)=>{
+        items+=`<div class="cart-item">
+        ${item.name} - $${item.price}
+        <button onclick="removeItem(${index})">X</button>
+        </div>`;
+    });
+    document.getElementById("cart-items").innerHTML=items;
+}
+
+function removeItem(index){
+    total-=cart[index].price;
+    cart.splice(index,1);
+    updateCart();
+}
+
+function toggleCart(){
+    document.getElementById("cart").classList.toggle("active");
+}
+
+function searchProduct(){
+    let input=document.getElementById("search").value.toLowerCase();
+    let cards=document.querySelectorAll(".card");
+    cards.forEach(card=>{
+        let title=card.querySelector("h3").innerText.toLowerCase();
+        card.style.display=title.includes(input)?"block":"none";
+    });
+}
+
+function filterProducts(category){
+    let cards=document.querySelectorAll(".card");
+    cards.forEach(card=>{
+        if(category==="all"||card.dataset.category===category){
+            card.style.display="block";
+        }else{
+            card.style.display="none";
+        }
+    });
+}
+
+function showToast(){
+    let toast=document.getElementById("toast");
+    toast.style.display="block";
+    setTimeout(()=>toast.style.display="none",2000);
+}
+
+/* CAMERA */
+function startCamera(){
+navigator.mediaDevices.getUserMedia({video:true})
+.then(stream=>{
+document.getElementById("video").srcObject=stream;
+});
+}
+
+function capture(){
+let video=document.getElementById("video");
+let canvas=document.getElementById("canvas");
+canvas.width=video.videoWidth;
+canvas.height=video.videoHeight;
+canvas.getContext("2d").drawImage(video,0,0);
+alert("Photo Captured!");
+}
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nabin Store - Premium</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:#0f172a;color:white}
+header{
+display:flex;justify-content:space-between;align-items:center;
+padding:15px 8%;background:#0f172a;box-shadow:0 0 10px black;
+position:sticky;top:0;z-index:1000;
+}
+.logo{color:#38bdf8;font-size:22px;font-weight:700;text-shadow:0 0 10px #38bdf8}
+nav button{
+margin-left:10px;padding:8px 15px;border:none;border-radius:20px;
+background:#1e293b;color:white;cursor:pointer;transition:0.3s;
+}
+nav button:hover{background:#38bdf8;color:black}
+
+/* PRODUCTS */
+.products{
+padding:30px 8%;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+gap:20px;
+}
+.card{
+background:#1e293b;padding:15px;border-radius:15px;
+transition:0.3s;text-align:center;position:relative;
+}
+.card:hover{transform:translateY(-8px);box-shadow:0 0 20px #38bdf8}
+.card img{width:100%;border-radius:10px}
+.discount{
+position:absolute;top:10px;left:10px;
+background:red;padding:5px 10px;border-radius:20px;font-size:12px;
+}
+.price{margin:8px 0}
+.old{text-decoration:line-through;color:gray;font-size:14px}
+.new{color:#38bdf8;font-size:18px;font-weight:bold}
+.rating{color:gold}
+.card button{
+margin-top:8px;padding:8px 15px;border:none;border-radius:20px;
+background:#38bdf8;color:black;cursor:pointer;
+}
+.card button:hover{box-shadow:0 0 15px #38bdf8}
+
+/* CART */
+.cart{
+position:fixed;right:-400px;top:0;height:100%;width:350px;
+background:#1e293b;padding:20px;transition:0.4s;overflow-y:auto;
+}
+.cart.active{right:0}
+.cart-item{display:flex;justify-content:space-between;margin-bottom:10px}
+.qty{width:40px}
+.summary{margin-top:15px;border-top:1px solid gray;padding-top:10px}
+.checkout-btn{
+margin-top:10px;width:100%;padding:10px;border:none;
+background:#38bdf8;border-radius:20px;cursor:pointer;
+}
+
+/* PAYMENT MODAL */
+.modal{
+display:none;position:fixed;top:0;left:0;width:100%;height:100%;
+background:rgba(0,0,0,0.8);justify-content:center;align-items:center;
+}
+.modal-content{
+background:#1e293b;padding:30px;border-radius:15px;width:300px;
+text-align:center;
+}
+.modal-content input{
+width:100%;padding:8px;margin:5px 0;border:none;border-radius:5px;
+}
+.success{
+color:#38bdf8;font-size:18px;font-weight:bold;margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">Nabin Store</div>
+<nav>
+<button onclick="toggleCart()">Cart 🛒 (<span id="count">0</span>)</button>
+</nav>
+</header>
+
+<section class="products" id="products"></section>
+
+<!-- CART -->
+<div class="cart" id="cart">
+<h2>Your Cart</h2>
+<div id="cart-items"></div>
+
+<div class="summary">
+<p>Subtotal: $<span id="subtotal">0</span></p>
+<p>Tax (10%): $<span id="tax">0</span></p>
+<p>Shipping: $<span id="shipping">5</span></p>
+<h3>Total: $<span id="total">0</span></h3>
+<button class="checkout-btn" onclick="openPayment()">Proceed to Payment</button>
+</div>
+</div>
+
+<!-- PAYMENT MODAL -->
+<div class="modal" id="paymentModal">
+<div class="modal-content">
+<h3>Payment Details</h3>
+<input type="text" placeholder="Card Holder Name">
+<input type="text" placeholder="Card Number">
+<input type="text" placeholder="MM/YY">
+<input type="text" placeholder="CVV">
+<button class="checkout-btn" onclick="processPayment()">Pay Now</button>
+<div id="successMsg"></div>
+</div>
+</div>
+
+<footer style="text-align:center;padding:20px;margin-top:30px">
+© 2026 Nabin Store | Made by Nabin
+</footer>
+
+<script>
+let products=[
+{name:"Laptop Pro",price:900,old:1100,discount:"-20%"},
+{name:"Smartphone X",price:650,old:800,discount:"-18%"},
+{name:"Camera DSLR",price:500,old:650,discount:"-23%"},
+{name:"Headphones",price:120,old:180,discount:"-30%"},
+{name:"Gaming Mouse",price:40,old:60,discount:"-33%"},
+{name:"Smart Watch",price:200,old:250,discount:"-20%"},
+{name:"Bluetooth Speaker",price:75,old:100,discount:"-25%"},
+{name:"Tablet Pro",price:300,old:380,discount:"-21%"}
+];
+
+let cart=[];
+
+function loadProducts(){
+let html="";
+products.forEach((p,i)=>{
+html+=`
+<div class="card">
+<div class="discount">${p.discount}</div>
+<img src="https://via.placeholder.com/300x200">
+<h3>${p.name}</h3>
+<div class="rating">★★★★★</div>
+<div class="price">
+<div class="old">$${p.old}</div>
+<div class="new">$${p.price}</div>
+</div>
+<button onclick="addToCart(${i})">Add to Cart</button>
+</div>`;
+});
+document.getElementById("products").innerHTML=html;
+}
+
+function addToCart(index){
+cart.push({...products[index],qty:1});
+updateCart();
+}
+
+function updateCart(){
+let items="";
+let subtotal=0;
+cart.forEach((item,i)=>{
+subtotal+=item.price*item.qty;
+items+=`
+<div class="cart-item">
+${item.name}
+<input type="number" class="qty" value="${item.qty}" min="1"
+onchange="changeQty(${i},this.value)">
+<button onclick="removeItem(${i})">X</button>
+</div>`;
+});
+let tax=subtotal*0.1;
+let total=subtotal+tax+5;
+document.getElementById("cart-items").innerHTML=items;
+document.getElementById("subtotal").innerText=subtotal.toFixed(2);
+document.getElementById("tax").innerText=tax.toFixed(2);
+document.getElementById("total").innerText=total.toFixed(2);
+document.getElementById("count").innerText=cart.length;
+}
+
+function changeQty(i,val){
+cart[i].qty=parseInt(val);
+updateCart();
+}
+
+function removeItem(i){
+cart.splice(i,1);
+updateCart();
+}
+
+function toggleCart(){
+document.getElementById("cart").classList.toggle("active");
+}
+
+function openPayment(){
+document.getElementById("paymentModal").style.display="flex";
+}
+
+function processPayment(){
+let invoice="INV"+Math.floor(Math.random()*100000);
+document.getElementById("successMsg").innerHTML=
+`<div class="success">Payment Successful!<br>Invoice: ${invoice}</div>`;
+cart=[];
+updateCart();
+setTimeout(()=>{document.getElementById("paymentModal").style.display="none";
+document.getElementById("successMsg").innerHTML="";
+},3000);
+}
+
+loadProducts();
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nabin Store</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+<div class="logo">Nabin Store</div>
+
+<div class="search">
+<input type="text" id="searchInput" placeholder="Search products...">
+<button onclick="searchProducts()">Search</button>
+</div>
+
+<nav>
+<button onclick="openLogin()">Login</button>
+<button onclick="openRegister()">Register</button>
+<button onclick="toggleWishlist()">Wishlist ❤️ (<span id="wishCount">0</span>)</button>
+<button onclick="toggleCart()">Cart 🛒 (<span id="cartCount">0</span>)</button>
+</nav>
+</header>
+
+<section class="banner">
+<h1>Big Sale - Up to 50% Off</h1>
+</section>
+
+<section id="productContainer" class="products"></section>
+
+<script src="app.js"></script>
+</body>
+</html>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nabin Store - Pro</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins}
+body{background:#0f172a;color:white}
+
+/* HEADER */
+header{
+display:flex;justify-content:space-between;align-items:center;
+padding:15px 5%;background:#111827;position:sticky;top:0;z-index:1000;
+}
+.logo{color:#38bdf8;font-size:22px;font-weight:bold;text-shadow:0 0 10px #38bdf8}
+.search input{padding:8px;width:250px;border:none;border-radius:5px}
+.search button{padding:8px;border:none;background:#38bdf8;cursor:pointer}
+nav button{
+margin-left:8px;padding:8px 12px;border:none;border-radius:20px;
+background:#1f2937;color:white;cursor:pointer;transition:.3s}
+nav button:hover{background:#38bdf8;color:black}
+
+/* BANNER */
+.banner{
+text-align:center;padding:40px;
+background:linear-gradient(90deg,#0ea5e9,#2563eb);
+font-size:22px;font-weight:bold;
+}
+
+/* PRODUCTS */
+.products{
+display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+gap:20px;padding:30px;
+}
+.card{
+background:#1f2937;padding:15px;border-radius:15px;
+transition:.3s;position:relative;text-align:center;
+}
+.card:hover{transform:translateY(-8px);box-shadow:0 0 20px #38bdf8}
+.card img{width:100%;border-radius:10px}
+.discount{
+position:absolute;top:10px;left:10px;
+background:red;padding:5px 10px;border-radius:20px;font-size:12px;
+}
+.price{color:#38bdf8;font-weight:bold}
+.old{text-decoration:line-through;color:gray;font-size:14px}
+.rating{color:gold}
+.card button{
+margin-top:5px;padding:6px 12px;border:none;border-radius:20px;
+background:#38bdf8;color:black;cursor:pointer;
+}
+
+/* CART */
+.cart{
+position:fixed;right:-400px;top:0;width:350px;height:100%;
+background:#1f2937;padding:20px;transition:.4s;overflow-y:auto;
+}
+.cart.active{right:0}
+.cart-item{display:flex;justify-content:space-between;margin-bottom:10px}
+.summary{margin-top:15px;border-top:1px solid gray;padding-top:10px}
+
+/* MODAL */
+.modal{
+display:none;position:fixed;top:0;left:0;width:100%;height:100%;
+background:rgba(0,0,0,.8);justify-content:center;align-items:center;
+}
+.modal-content{
+background:#1f2937;padding:25px;border-radius:15px;width:300px;text-align:center;
+}
+.modal-content input{
+width:100%;padding:8px;margin:5px 0;border:none;border-radius:5px;
+}
+.success{color:#38bdf8;font-weight:bold;margin-top:10px}
+
+footer{text-align:center;padding:20px;margin-top:20px}
+
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">Nabin Store</div>
+
+<div class="search">
+<input type="text" id="searchInput" placeholder="Search...">
+<button onclick="searchProducts()">Search</button>
+</div>
+
+<nav>
+<button onclick="toggleWishlist()">❤️ (<span id="wishCount">0</span>)</button>
+<button onclick="toggleCart()">Cart 🛒 (<span id="cartCount">0</span>)</button>
+<button onclick="openLogin()">Login</button>
+</nav>
+</header>
+
+<div class="banner">Mega Sale - Up to 50% OFF Today</div>
+
+<section class="products" id="productContainer"></section>
+
+<!-- CART -->
+<div class="cart" id="cart">
+<h2>Your Cart</h2>
+<div id="cartItems"></div>
+<div class="summary">
+<p>Subtotal: $<span id="subtotal">0</span></p>
+<p>Tax (10%): $<span id="tax">0</span></p>
+<p>Shipping: $5</p>
+<h3>Total: $<span id="total">0</span></h3>
+<button onclick="openCheckout()">Checkout</button>
+</div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal" id="checkoutModal">
+<div class="modal-content">
+<h3>Payment Details</h3>
+<input placeholder="Card Name">
+<input placeholder="Card Number">
+<input placeholder="MM/YY">
+<input placeholder="CVV">
+<button onclick="processPayment()">Pay Now</button>
+<div id="successMsg"></div>
+</div>
+</div>
+
+<footer>
+© 2026 Nabin Store | Made by Nabin
+</footer>
+
+<script>
+
+let products=[
+{name:"Laptop Pro",price:900,old:1100,discount:"-20%",rating:5},
+{name:"Smartphone X",price:650,old:800,discount:"-18%",rating:4},
+{name:"Camera DSLR",price:500,old:650,discount:"-23%",rating:5},
+{name:"Headphones",price:120,old:180,discount:"-30%",rating:4},
+{name:"Gaming Mouse",price:40,old:60,discount:"-33%",rating:5},
+{name:"Smart Watch",price:200,old:250,discount:"-20%",rating:4},
+{name:"Tablet Pro",price:300,old:380,discount:"-21%",rating:5},
+{name:"Bluetooth Speaker",price:75,old:100,discount:"-25%",rating:4},
+{name:"Monitor HD",price:220,old:300,discount:"-27%",rating:5},
+{name:"Keyboard RGB",price:60,old:90,discount:"-33%",rating:4},
+{name:"Power Bank",price:35,old:50,discount:"-30%",rating:4},
+{name:"Drone Pro",price:450,old:600,discount:"-25%",rating:5}
+];
+
+let cart=[];
+let wishlist=[];
+let orders=[];
+
+function loadProducts(){
+let html="";
+products.forEach((p,i)=>{
+html+=`
+<div class="card">
+<div class="discount">${p.discount}</div>
+<img src="https://via.placeholder.com/300x200">
+<h3>${p.name}</h3>
+<div class="rating">${"⭐".repeat(p.rating)}</div>
+<div class="old">$${p.old}</div>
+<div class="price">$${p.price}</div>
+<button onclick="addToCart(${i})">Add to Cart</button>
+<button onclick="addToWishlist(${i})">❤️</button>
+</div>`;
+});
+document.getElementById("productContainer").innerHTML=html;
+}
+
+function addToCart(i){
+cart.push({...products[i],qty:1});
+updateCart();
+}
+
+function updateCart(){
+let items="";
+let subtotal=0;
+cart.forEach((item,index)=>{
+subtotal+=item.price*item.qty;
+items+=`
+<div class="cart-item">
+${item.name}
+<input type="number" value="${item.qty}" min="1"
+onchange="changeQty(${index},this.value)">
+<button onclick="removeItem(${index})">X</button>
+</div>`;
+});
+let tax=subtotal*0.1;
+let total=subtotal+tax+5;
+document.getElementById("cartItems").innerHTML=items;
+document.getElementById("subtotal").innerText=subtotal.toFixed(2);
+document.getElementById("tax").innerText=tax.toFixed(2);
+document.getElementById("total").innerText=total.toFixed(2);
+document.getElementById("cartCount").innerText=cart.length;
+}
+
+function changeQty(i,val){
+cart[i].qty=parseInt(val);
+updateCart();
+}
+
+function removeItem(i){
+cart.splice(i,1);
+updateCart();
+}
+
+function toggleCart(){
+document.getElementById("cart").classList.toggle("active");
+}
+
+function addToWishlist(i){
+wishlist.push(products[i]);
+document.getElementById("wishCount").innerText=wishlist.length;
+}
+
+function toggleWishlist(){
+alert("Wishlist items: "+wishlist.length);
+}
+
+function searchProducts(){
+let val=document.getElementById("searchInput").value.toLowerCase();
+let filtered=products.filter(p=>p.name.toLowerCase().includes(val));
+let html="";
+filtered.forEach(p=>{
+html+=`<div class="card">
+<h3>${p.name}</h3>
+<div class="price">$${p.price}</div>
+</div>`;
+});
+document.getElementById("productContainer").innerHTML=html;
+}
+
+function openCheckout(){
+document.getElementById("checkoutModal").style.display="flex";
+}
+
+function processPayment(){
+let invoice="INV"+Math.floor(Math.random()*100000);
+orders.push({invoice:invoice,date:new Date()});
+document.getElementById("successMsg").innerHTML=
+`<div class="success">Payment Successful!<br>Invoice: ${invoice}</div>`;
+cart=[];
+updateCart();
+setTimeout(()=>{
+document.getElementById("checkoutModal").style.display="none";
+document.getElementById("successMsg").innerHTML="";
+},3000);
+}
+
+function openLogin(){
+alert("Login system simulated (Frontend only)");
+}
+
+loadProducts();
+
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nabin Store - Amazon Demo</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins}
+body{background:#0f172a;color:white;}
+header{display:flex;justify-content:space-between;align-items:center;padding:15px 5%;background:#111827;position:sticky;top:0;z-index:1000;}
+.logo{color:#38bdf8;font-size:22px;font-weight:bold;text-shadow:0 0 10px #38bdf8;}
+.search input{padding:8px;width:250px;border:none;border-radius:5px;}
+.search button{padding:8px;border:none;background:#38bdf8;cursor:pointer;}
+nav button{margin-left:8px;padding:8px 12px;border:none;border-radius:20px;background:#1f2937;color:white;cursor:pointer;transition:.3s;}
+nav button:hover{background:#38bdf8;color:black;}
+.banner{text-align:center;padding:40px;background:linear-gradient(90deg,#0ea5e9,#2563eb);font-size:22px;font-weight:bold;}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;padding:30px;}
+.card{background:#1f2937;padding:15px;border-radius:15px;transition:.3s;position:relative;text-align:center;}
+.card:hover{transform:translateY(-8px);box-shadow:0 0 20px #38bdf8;}
+.card img{width:100%;border-radius:10px;}
+.discount{position:absolute;top:10px;left:10px;background:red;padding:5px 10px;border-radius:20px;font-size:12px;}
+.price{color:#38bdf8;font-weight:bold;}
+.old{text-decoration:line-through;color:gray;font-size:14px;}
+.rating{color:gold;}
+.card button{margin-top:5px;padding:6px 12px;border:none;border-radius:20px;background:#38bdf8;color:black;cursor:pointer;}
+.cart{position:fixed;right:-400px;top:0;width:350px;height:100%;background:#1f2937;padding:20px;transition:.4s;overflow-y:auto;}
+.cart.active{right:0;}
+.cart-item{display:flex;justify-content:space-between;margin-bottom:10px;}
+.summary{margin-top:15px;border-top:1px solid gray;padding-top:10px;}
+.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.8);justify-content:center;align-items:center;}
+.modal-content{background:#1f2937;padding:25px;border-radius:15px;width:300px;text-align:center;}
+.modal-content input{width:100%;padding:8px;margin:5px 0;border:none;border-radius:5px;}
+.success{color:#38bdf8;font-weight:bold;margin-top:10px;}
+footer{text-align:center;padding:20px;margin-top:20px;}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">Nabin Store</div>
+<div class="search">
+<input type="text" id="searchInput" placeholder="Search products...">
+<button onclick="searchProducts()">Search</button>
+</div>
+<nav>
+<button onclick="toggleWishlist()">❤️ (<span id="wishCount">0</span>)</button>
+<button onclick="toggleCart()">Cart 🛒 (<span id="cartCount">0</span>)</button>
+<button onclick="openLogin()">Login</button>
+</nav>
+</header>
+
+<div class="banner">Mega Sale - Up to 50% OFF Today</div>
+
+<section class="products" id="productContainer"></section>
+
+<!-- CART -->
+<div class="cart" id="cart">
+<h2>Your Cart</h2>
+<div id="cartItems"></div>
+<div class="summary">
+<p>Subtotal: $<span id="subtotal">0</span></p>
+<p>Tax (10%): $<span id="tax">0</span></p>
+<p>Shipping: $5</p>
+<h3>Total: $<span id="total">0</span></h3>
+<button onclick="openCheckout()">Checkout</button>
+</div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal" id="checkoutModal">
+<div class="modal-content">
+<h3>Payment Details</h3>
+<input placeholder="Card Name">
+<input placeholder="Card Number">
+<input placeholder="MM/YY">
+<input placeholder="CVV">
+<button onclick="processPayment()">Pay Now</button>
+<div id="successMsg"></div>
+</div>
+</div>
+
+<script>
+let products=[
+{name:"Laptop Pro",price:900,old:1100,discount:"-20%",rating:5},
+{name:"Smartphone X",price:650,old:800,discount:"-18%",rating:4},
+{name:"Camera DSLR",price:500,old:650,discount:"-23%",rating:5},
+{name:"Headphones",price:120,old:180,discount:"-30%",rating:4},
+{name:"Gaming Mouse",price:40,old:60,discount:"-33%",rating:5},
+{name:"Smart Watch",price:200,old:250,discount:"-20%",rating:4},
+{name:"Tablet Pro",price:300,old:380,discount:"-21%",rating:5},
+{name:"Bluetooth Speaker",price:75,old:100,discount:"-25%",rating:4},
+{name:"Monitor HD",price:220,old:300,discount:"-27%",rating:5},
+{name:"Keyboard RGB",price:60,old:90,discount:"-33%",rating:4},
+{name:"Power Bank",price:35,old:50,discount:"-30%",rating:4},
+{name:"Drone Pro",price:450,old:600,discount:"-25%",rating:5}
+];
+
+let cart=[];
+let wishlist=[];
+let orders=[];
+
+function loadProducts(){
+let html="";
+products.forEach((p,i)=>{
+html+=`
+<div class="card">
+<div class="discount">${p.discount}</div>
+<img src="https://via.placeholder.com/300x200">
+<h3>${p.name}</h3>
+<div class="rating">${"⭐".repeat(p.rating)}</div>
+<div class="old">$${p.old}</div>
+<div class="price">$${p.price}</div>
+<button onclick="addToCart(${i})">Add to Cart</button>
+<button onclick="addToWishlist(${i})">❤️</button>
+</div>`;
+});
+document.getElementById("productContainer").innerHTML=html;
+}
+
+function addToCart(i){cart.push({...products[i],qty:1});updateCart();}
+function updateCart(){
+let items="";let subtotal=0;
+cart.forEach((item,index)=>{
+subtotal+=item.price*item.qty;
+items+=`
+<div class="cart-item">
+${item.name}
+<input type="number" value="${item.qty}" min="1" onchange="changeQty(${index},this.value)">
+<button onclick="removeItem(${index})">X</button>
+</div>`;});
+let tax=subtotal*0.1;let total=subtotal+tax+5;
+document.getElementById("cartItems").innerHTML=items;
+document.getElementById("subtotal").innerText=subtotal.toFixed(2);
+document.getElementById("tax").innerText=tax.toFixed(2);
+document.getElementById("total").innerText=total.toFixed(2);
+document.getElementById("cartCount").innerText=cart.length;
+}
+function changeQty(i,val){cart[i].qty=parseInt(val);updateCart();}
+function removeItem(i){cart.splice(i,1);updateCart();}
+function toggleCart(){document.getElementById("cart").classList.toggle("active");}
+function addToWishlist(i){wishlist.push(products[i]);document.getElementById("wishCount").innerText=wishlist.length;}
+function toggleWishlist(){alert("Wishlist items: "+wishlist.length);}
+function searchProducts(){let val=document.getElementById("searchInput").value.toLowerCase();let filtered=products.filter(p=>p.name.toLowerCase().includes(val));let html="";filtered.forEach(p=>{html+=`<div class="card"><h3>${p.name}</h3><div class="price">$${p.price}</div></div>`;});document.getElementById("productContainer").innerHTML=html;}
+function openCheckout(){document.getElementById("checkoutModal").style.display="flex";}
+function processPayment(){
+let invoice="INV"+Math.floor(Math.random()*100000);orders.push({invoice:invoice,date:new Date()});
+document.getElementById("successMsg").innerHTML=`<div class="success">Payment Successful!<br>Invoice: ${invoice}</div>`;
+cart=[];updateCart();
+setTimeout(()=>{document.getElementById("checkoutModal").style.display="none";document.getElementById("successMsg").innerHTML="";},3000);}
+function openLogin(){alert("Login simulated for demo.");}
+loadProducts();
+</script>
+
+<footer>© 2026 Nabin Store | Made by Nabin...</footer>
+</body>
+</html>
