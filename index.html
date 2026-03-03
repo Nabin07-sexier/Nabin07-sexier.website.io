@@ -1215,3 +1215,108 @@ loadProducts();
 <footer>© 2026 Nabin Store | Made by Nabin...</footer>
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bullet Bikes</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .product-card {
+      background-color: #fff;
+      border-radius: 8px;
+      padding: 15px;
+      text-align: center;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    .product-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 5px;
+    }
+    .product-card h3 {
+      margin: 15px 0 10px;
+    }
+    .product-card p {
+      color: #555;
+    }
+    .buy-btn {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 10px 20px;
+      background-color: #ff4c4c;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .buy-btn:hover {
+      background-color: #e04343;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Bullet Bikes Collection</h1>
+
+  <div class="product-grid">
+    <!-- Product 1 -->
+    <div class="product-card">
+      <img src="images/bullet1.jpg" alt="Bullet Bike 1">
+      <h3>Royal Enfield Bullet 350</h3>
+      <p>Classic design with modern performance.</p>
+      <a href="#" class="buy-btn">Buy Now</a>
+    </div>
+
+    <!-- Product 2 -->
+    <div class="product-card">
+      <img src="images/bullet2.jpg" alt="Bullet Bike 2">
+      <h3>Royal Enfield Bullet 500</h3>
+      <p>Powerful engine with vintage charm.</p>
+      <a href="#" class="buy-btn">Buy Now</a>
+    </div>
+
+    <!-- Product 3 -->
+    <div class="product-card">
+      <img src="images/bullet3.jpg" alt="Bullet Bike 3">
+      <h3>Bullet Classic 350</h3>
+      <p>Timeless design, smooth ride.</p>
+      <a href="#" class="buy-btn">Buy Now</a>
+    </div>
+
+    <!-- Product 4 -->
+    <div class="product-card">
+      <img src="images/bullet4.jpg" alt="Bullet Bike 4">
+      <h3>Bullet Electra 350</h3>
+      <p>Reliability meets style.</p>
+      <a href="#" class="buy-btn">Buy Now</a>
+    </div>
+
+    <!-- Product 5 -->
+    <div class="product-card">
+      <img src="images/bullet5.jpg" alt="Bullet Bike 5">
+      <h3>Bullet Twinspark 500</h3>
+      <p>Performance and classic look combined.</p>
+      <a href="#" class="buy-btn">Buy Now</a>
+    </div>
+  </div>
+
+</body>
+</html>
